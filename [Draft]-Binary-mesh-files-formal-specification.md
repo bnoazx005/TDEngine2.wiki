@@ -34,3 +34,18 @@ Next sections of the document describes each section in details.
 ## Sections review
 
 ### Header
+```
+HEADER:
+    'MESH' (4 bytes) - tag which is format's specific (ASCII string without null-terminating character)
+    
+```
+
+### Scene's description
+
+```
+SCENE_DESC:
+    ID = 0x12 (2 bytes) - tag-identifier
+    Objects count (2 bytes) - amount of objects that the scene contains within
+    OBJECTS_INFO_ENTRY_1 .. OBJECTS_INFO_ENTRY_N
+
+```
