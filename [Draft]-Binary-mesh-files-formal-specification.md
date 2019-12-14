@@ -10,10 +10,7 @@ A valid binary mesh file that could be correctly recognized by the engine should
 
 ```
 HEADER
-SCENE_DESC
-  OBJECT_INFO_ENTRY_1
-  ...
-  OBJECT_INFO_ENTRY_N
+
 GEOMETRY_SEGMENT
   MESH_DATA_ENTRY_1
     VERTICES
@@ -27,6 +24,11 @@ GEOMETRY_SEGMENT
     MATERIALS
   ...
   MESH_DATA_ENTRY_M
+
+SCENE_DESC
+  OBJECT_INFO_ENTRY_1
+  ...
+  OBJECT_INFO_ENTRY_N
 ```
 
 Next sections of the document describes each section in details.
