@@ -1,5 +1,7 @@
 # Binary mesh files formal specification
 
+Revision: 0.1 - TDEngine2 0.4 [2019-12-14]
+
 The following specification covers main points of internal binary mesh format. All the exporters and importers should stick to this document to prevent invalid behaviour of your applications.
 
 ## Notation
@@ -41,6 +43,7 @@ Next sections of the document describes each section in details.
 ```
 HEADER:
     'MESH' (4 bytes) - tag which is format's specific (ASCII string without null-terminating character)
+    Version (4 bytes) - specifies revision of the format
     Scene desc Offset (4 bytes) - offset from the beggining of the file to SCENE_DESC section
     
 ```
