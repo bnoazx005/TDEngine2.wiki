@@ -39,6 +39,7 @@ Next sections of the document describes each section in details.
 ```
 HEADER:
     'MESH' (4 bytes) - tag which is format's specific (ASCII string without null-terminating character)
+    Scene desc Offset (4 bytes) - offset from the beggining of the file to SCENE_DESC section
     
 ```
 
@@ -50,4 +51,11 @@ SCENE_DESC:
     Objects count (2 bytes) - amount of objects that the scene contains within
     OBJECTS_INFO_ENTRY_1 .. OBJECTS_INFO_ENTRY_N
 
+```
+
+### Mesh entry's description
+
+```
+MESH_DATA_ENTRY_1
+    Object ID (2 bytes) - unique identifier of the mesh entry
 ```
