@@ -58,6 +58,14 @@ SCENE_DESC:
 
 ```
 
+### Geometry's chunk description
+
+```
+GEOMETRY_SEGMENT:
+    ID = 0x2F (2 bytes) - tag-identifier
+    MESH_DATA_ENTRY array - meshes data of unspecified size
+```
+
 ### Mesh entry's description
 
 ```
