@@ -14,8 +14,8 @@ SCENE_DESC
   OBJECT_INFO_ENTRY_1
   ...
   OBJECT_INFO_ENTRY_N
-DATA_SEGMENT
-  OBJECT_DATA_ENTRY_1
+GEOMETRY_SEGMENT
+  MESH_DATA_ENTRY_1
     VERTICES
     NORMALS
     TANGENTS
@@ -26,7 +26,7 @@ DATA_SEGMENT
     FACES
     MATERIALS
   ...
-  OBJECT_DATA_ENTRY_M
+  MESH_DATA_ENTRY_M
 ```
 
 Next sections of the document describes each section in details.
