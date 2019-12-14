@@ -70,6 +70,7 @@ GEOMETRY_SEGMENT:
 
 ```
 MESH_DATA_ENTRY_1
+    ID = 0x4D48 (2 bytes) - tag-identifier
     Object ID (2 bytes) - unique identifier of the mesh entry
     Vertex Count (4 bytes) - an amount of vertices
     Faces Count (4 bytes) - an amount of polygons (triangles only)
