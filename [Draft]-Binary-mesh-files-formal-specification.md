@@ -2,6 +2,8 @@
 
 The following specification covers main points of internal binary mesh format. All the exporters and importers should stick to this document to prevent invalid behaviour of your applications.
 
+## Notation
+
 ## Preface
 
 All the data that's stored within file should stay in little-endian byte order.
@@ -58,4 +60,55 @@ SCENE_DESC:
 ```
 MESH_DATA_ENTRY_1
     Object ID (2 bytes) - unique identifier of the mesh entry
+    Vertex Count (4 bytes) - an amount of vertices
+    Faces Count (4 bytes) - an amount of polygons (triangles only)
+    VERTICES
+    [NORMALS]
+    [TANGENTS]
+    TEXCOORDS_0
+    ...
+    [TEXCOORDS_N]
+    [COLOR]
+    FACES
+```
+
+### Required mesh's chunks
+
+```
+VERTICES:
+   ID = 0x01CD (2 bytes) - an identifier of the chunk
+   Vertices Array (each position is stored in 4 bytes)
+```
+
+```
+TEXCOORDS_(i):
+    ID = 0x02F(i) - an identifier of the chunk, last byte is changed per layer which the coordinates are attached to
+    Coords Array (each uv is stored in 4 bytes because of alignment)
+```
+
+```
+FACES:
+   ID = 0x03FF
+   Format (1 byte) - Store the size of a single element (usually, 2 or 4)
+   Array of integers (each element could occupy 2 or 4 bytes)
+```
+
+### Optional mesh's chunks
+
+```
+NORMALS:
+    ID = 0xA10E
+    Array of vectors (each element occupies 4 bytes)
+```
+
+```
+TANGENTS:
+    ID = 0xA2DF
+    Array of vectors (each element occupies 4 bytes)
+```
+
+```
+COLORS:
+    ID = 0xA342
+    Array of vectors (each element occupies 4 bytes)
 ```
