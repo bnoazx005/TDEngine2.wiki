@@ -101,7 +101,7 @@ TEXCOORDS_(i):
 ```
 FACES:
    ID = 0x03FF
-   Format (1 byte) - Store the size of a single element (usually, 2 or 4)
+   Format (2 bytes) - Store the size of a single element (usually, 2 or 4)
    Array of integers (each element could occupy 2 or 4 bytes)
 ```
 
