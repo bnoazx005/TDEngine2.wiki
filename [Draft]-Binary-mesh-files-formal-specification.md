@@ -58,6 +58,15 @@ SCENE_DESC:
 
 ```
 
+```
+OBJECT_INFO_ENTRY
+    ID = 0xF0CD (2 bytes) - tag-identifier
+    Name (64 bytes) - null-terminating string (max length is 63 ASCII points)
+    ObjectID (2 bytes) - unique integer handle, used for objects grouping
+    ParentID (2 bytes) - identifier of a parent object, -1 if the object has no parent
+    MeshID (2 bytes) - identifier of a mesh which is associated with the object's node, -1 if it's unused
+```
+
 ### Geometry's chunk description
 
 ```
