@@ -85,6 +85,7 @@ MESH_DATA_ENTRY_1
     Object ID (2 bytes) - unique identifier of the mesh entry
     Vertex Count (4 bytes) - an amount of vertices
     Faces Count (4 bytes) - an amount of polygons (triangles only)
+    Padding (4 bytes) - unused padding
     VERTICES
     [NORMALS]
     [TANGENTS]
