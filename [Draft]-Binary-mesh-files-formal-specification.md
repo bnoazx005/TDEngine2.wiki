@@ -65,6 +65,7 @@ OBJECT_INFO_ENTRY
     ObjectID (2 bytes) - unique integer handle, used for objects grouping
     ParentID (2 bytes) - identifier of a parent object, -1 if the object has no parent
     MeshID (2 bytes) - identifier of a mesh which is associated with the object's node, -1 if it's unused
+    Padding (56 bytes) - in this revision it's not used, but reserved for additional data
 ```
 
 ### Geometry's chunk description
