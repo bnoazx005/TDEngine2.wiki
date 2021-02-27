@@ -101,7 +101,7 @@ MESH_DATA_ENTRY_1
 ```
 VERTICES:
    ID = 0x01CD (2 bytes) - an identifier of the chunk
-   Vertices Array (each position is stored in 4 bytes)
+   Vertices Array (each vector's component is stored in 4 bytes)
 ```
 
 ```
@@ -119,20 +119,32 @@ FACES:
 
 ### Optional mesh's chunks
 
+**tde2MeshConverter.py** contains a bunch of flags that allow to control should these chucks be written or not. For now optionals consist of normals and tangents blocks. Bitangents aren't stored, because they could be simply computed inside a vertex shader.
+
+#### Normals block
+
+Normals can be disabled using 
+```bat
+--skip_normals
+```
+flag. By default normals would be written into the mesh file.
+
 ```
 NORMALS:
     ID = 0xA10E
-    Array of vectors (each element occupies 4 bytes)
+    Array of vectors (each vector's component occupies 4 bytes)
 ```
+
+#### Tangents block
 
 ```
 TANGENTS:
     ID = 0xA2DF
-    Array of vectors (each element occupies 4 bytes)
+    Array of vectors (each vector's component occupies 4 bytes)
 ```
 
 ```
 COLORS:
     ID = 0xA342
-    Array of vectors (each element occupies 4 bytes)
+    Array of vectors (each vector's component occupies 4 bytes)
 ```
