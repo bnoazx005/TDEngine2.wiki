@@ -11,7 +11,7 @@ pResourceManager->Load<CBaseTexture>("...");
 ```
 The same thing is for shaders, materials and rest types.
 
-## A new vision
+## A new vision of Load method
 
 In current version (0.4) a new approach is considered. Shortly it's to use interfaces for work with resource types rather than concrete ones. The list of all available resources interfaces:
 
@@ -33,3 +33,44 @@ Each of these types have their own loaders and factories. The default implementa
 auto texture = pResourceManager->Load<ITexture2D>("test"); /// \note This call uses the default factory and loader for ITexture2D
 auto texture2 = pResourceManager->Load<ITexture2D, CustomTexture2DResourceProvider>("test2"); /// \note CustomTexture2DResourceProvider is a special type that defines which loader and factory should be used to load given resource
 ```
+
+The default factories/loaders are registered within the engine's core. For this purpose **IResourceManager::RegisterLoader** and **IResourceManager::RegisterFactory** are used.
+
+```cpp
+/*!
+	\brief The method registers specified resource loader within a manager
+
+	\param[in] pResourceLoader A pointer to IResourceLoader's implementation
+
+	\return The method returns an object, which contains a status of method's execution and
+	an identifier of the registred loader
+*/
+
+TDE2_API virtual TResult<TResourceLoaderId> RegisterLoader(const IResourceLoader* pResourceLoader) = 0;
+
+/*!
+	\brief The method registers specified resource factory within a manager
+
+	\param[in] pResourceFactory A pointer to IResourceFactory's implementation
+
+	\return The method returns an object, which contains a status of method's execution and
+	an identifier of the registred factory
+*/
+
+TDE2_API virtual TResult<TResourceFactoryId> RegisterFactory(const IResourceFactory* pResourceFactory) = 0;
+```
+
+In details these factories and loaders provide a method **GetResourceTypeId** that defines for which type it can be used. And this value is used to register the factory or loader in the manager's table. That's why we can't register two factory for same resource's type. It's the constraint of the implementation. To solve this problem another overload of the Load method should be introduced
+
+```cpp
+template <typename T, typename TResourceProvider> TResourceHandleId Load();
+
+template <typename TFactory, typename TLoader>
+struct TResourceProvider
+{
+     constexpr static TypeId mFactoryId = TFactory::GetTypeId();
+     constexpr static TypeId mLoaderId = TLoader::GetTypeId();
+};
+```
+
+So if the given resource provider's data is registered within the manager the resource can be created and loaded successfully.
