@@ -1,4 +1,4 @@
-# Resource Manager
+# Resource Manager's architecture
 
 ***
 
@@ -74,3 +74,11 @@ struct TResourceProvider
 ```
 
 So if the given resource provider's data is registered within the manager the resource can be created and loaded successfully.
+
+From this moment all built-in resources interfaces should provide their own GetTypeId() static method. It's simple to do with the following macro
+```cpp
+TDE2_REGISTER_RESOURCE(ResourceName)
+```
+that should be placed in public region of a class or struct type. And we have to possibilities to work with resources these are default ones and those implemented in plugins and registered in the resource manager.
+
+## The default resources, factories and loaders
