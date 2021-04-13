@@ -82,3 +82,9 @@ TDE2_REGISTER_RESOURCE(ResourceName)
 that should be placed in public region of a class or struct type. And we have to possibilities to work with resources these are default ones and those implemented in plugins and registered in the resource manager.
 
 ## The default resources, factories and loaders
+
+There is a concept of default resources within the engine. They are used in a few cases:
+* If some error's happened during loading of the resource.
+* All loading resources from the moment of call Load until the loading will be finished use default values iternally.
+
+So that's the reason why we need both factory type and loader in Load method's template arguments list. 
