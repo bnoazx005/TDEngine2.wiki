@@ -68,8 +68,8 @@ template <typename T, typename TResourceProvider> TResourceHandleId Load();
 template <typename TFactory, typename TLoader>
 struct TResourceProvider
 {
-     constexpr static TypeId mFactoryId = TFactory::GetTypeId();
-     constexpr static TypeId mLoaderId = TLoader::GetTypeId();
+     static TypeId GetResourceFactoryId() { return TFactory::GetTypeId(); }
+     static TypeId GetResourceLoaderId() { return TLoader::GetTypeId(); }
 };
 ```
 
