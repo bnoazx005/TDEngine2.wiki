@@ -156,3 +156,17 @@ COLORS:
     ID = 0xA342
     Array of vectors (each vector's component occupies 4 bytes)
 ```
+
+```
+JOINT_WEIGHTS:
+    ID = 0xA401
+    WeightsCount (2 byte) - A number of used joints (1 - 4), high order byte isn't used
+    W1, W2, W3 (each value occupies 2 bytes)
+```
+
+```
+JOINT_INDICES
+    ID = 0xA502
+    IndicesCount (2 byte) - A number of joints are applied to the vertex
+    I1, I2, I3, I4 (2 bytes per index, -1 is stored for inactive slots) 
+```
