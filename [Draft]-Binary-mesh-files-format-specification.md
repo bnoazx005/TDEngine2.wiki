@@ -1,6 +1,7 @@
 # Binary mesh files formal specification
 
 Revision: 0.1 - TDEngine2 0.4 [2019-12-14]
+          0.2 - TDEngine2 0.5 [2021-06-21]
 
 The following specification covers main points of internal binary mesh format. All the exporters and importers should stick to this document to prevent invalid behaviour of your applications.
 
@@ -10,7 +11,11 @@ The following specification covers main points of internal binary mesh format. A
 
 All the data that's stored within file should stay in little-endian byte order.
 
-A valid binary mesh file that could be correctly recognized by the engine should have the structure like below. For now (version 0.4 of the engine) we assume to support only static meshes, so the structure doesn't contain information about skeletons, animations and etc.
+A valid binary mesh file that could be correctly recognized by the engine should have the structure like below. ~~DEPRECATED (from 0.4). For now (version 0.4 of the engine) we assume to support only static meshes, so the structure doesn't contain information about skeletons, animations and etc.~~
+
+Starting from version 0.5.x the binary format also supports skinned meshes too. The following functionality is presented in **tde2MeshConverter.py** utility. But the whole process of getting correctly working model is built in a few parts which are generating skeleton's resource file (*.skeleton file), generating mesh data (*.mesh file) and extracting animation tracks from the original DCC files. 
+
+Skeletons can have up to 256 joints and each vertex can be impacted by 4 joints (weights are stored for only 3 of them the latter is just 1.0 - w_1 - w_2 - w_3.
 
 ```
 HEADER
@@ -25,6 +30,8 @@ GEOMETRY_SEGMENT
     TEXCOORDS_N
     COLOR
     FACES
+    JOINT_WEIGHTS
+    JOINT_INDICES
     MATERIALS
   ...
   MESH_DATA_ENTRY_M
