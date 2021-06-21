@@ -1,7 +1,8 @@
 # Binary mesh files formal specification
 
-Revision: 0.1 - TDEngine2 0.4 [2019-12-14]
-          0.2 - TDEngine2 0.5 [2021-06-21]
+Revision: 
+* 0.1 - TDEngine2 0.4 [2019-12-14]
+* 0.2 - TDEngine2 0.5 [2021-06-21]
 
 The following specification covers main points of internal binary mesh format. All the exporters and importers should stick to this document to prevent invalid behaviour of your applications.
 
