@@ -167,6 +167,5 @@ JOINT_WEIGHTS:
 ```
 JOINT_INDICES
     ID = 0xA502
-    IndicesCount (2 byte) - A number of joints are applied to the vertex
-    I1, I2, I3, I4 (2 bytes per index, -1 is stored for inactive slots) 
+    I1, I2, I3, I4 (2 bytes per index, inactive slots are not saved) 
 ```
