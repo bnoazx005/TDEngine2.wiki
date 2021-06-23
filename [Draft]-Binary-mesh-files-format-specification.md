@@ -161,7 +161,7 @@ COLORS:
 JOINT_WEIGHTS:
     ID = 0xA401
     WeightsCount (2 byte) - A number of used joints (1 - 4), high order byte isn't used
-    W1, W2, W3 (each value occupies 2 bytes)
+    W1, W2, W3 (floats, each value occupies 4 bytes)
 ```
 
 ```
