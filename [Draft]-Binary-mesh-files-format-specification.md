@@ -160,6 +160,7 @@ COLORS:
 ```
 JOINT_WEIGHTS:
     ID = 0xA401
+    Array of the following blocks
     WeightsCount (2 byte) - A number of used joints (1 - 4), high order byte isn't used
     W1, W2, W3 (floats, each value occupies 4 bytes)
 ```
@@ -167,5 +168,7 @@ JOINT_WEIGHTS:
 ```
 JOINT_INDICES
     ID = 0xA502
+    Array of the following blocks
+    IndicesCount (2 byte) - A number of used joints (1 - 4), high order byte isn't used
     I1, I2, I3, I4 (2 bytes per index, inactive slots are not saved) 
 ```
