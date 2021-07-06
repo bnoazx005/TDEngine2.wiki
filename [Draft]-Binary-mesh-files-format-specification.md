@@ -1,8 +1,9 @@
 # Binary mesh files formal specification
 
 Revision: 
-* 0.1 - TDEngine2 0.4 [2019-12-14]
-* 0.2 - TDEngine2 0.5 [2021-06-21]
+* 0.1   - TDEngine2 0.4 [2019-12-14]
+* 0.2   - TDEngine2 0.5 [2021-06-21]
+* 0.2.1 - TDEngine2 0.5 [2021-07-06]
 
 The following specification covers main points of internal binary mesh format. All the exporters and importers should stick to this document to prevent invalid behaviour of your applications.
 
@@ -82,6 +83,7 @@ OBJECT_INFO_ENTRY
 ```
 GEOMETRY_SEGMENT:
     ID = 0x2F (2 bytes) - tag-identifier
+    MeshesCount (2 bytes) - An amount of meshes to read
     MESH_DATA_ENTRY array - meshes data of unspecified size
 ```
 
