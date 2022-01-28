@@ -13,8 +13,40 @@ The basic structure of the package file is presented below
 
 ```
 HEADER - contains meta/helper information about stored data
-FILES_ENTRIES - a block that consists of small blocks that describes packed file's properties
 FILES_DATA - contiguous block of memory that contains files data
+FILES_ENTRIES - a block that consists of small blocks that describes packed file's properties
 ```
 
 ## Section review
+
+### Header
+
+```
+TAG                  (CHAR[4] bytes)   (contains "PAK" string null terminated string
+VERSION              (U16 (2/4) bytes) (equals to 0x100 under 0.5 - 0.6 versions)
+UNUSED_PADDING       (U16 (2/4) bytes) (used just for padding)
+ENTITIES_COUNT       (U32 (4/8) bytes) (an amount of files that's packed into the archive)
+FILES_ENTRIES_OFFSET (U64 (8/16) bytes) (an offset from file's beginning in bytes to start of files table description)
+FILES_ENTRIES_SIZE   (U64 (8/16) bytes) (size of the files table)
+```
+
+### Files entries
+
+```
+FILE_ENTRY_0
+...
+FILE_ENTRY_N
+```
+
+### File entry
+
+```
+FILENAME_LENGTH      (U64 (8/16) bytes) (length of a CHARs array that represents a filename)
+FILENAME_DATA        (CHAR[FILENAME_LENGTH] bytes) (filename string)
+DATA_BLOCK_OFFSET    (U64 (8/16) bytes) (offset from file's beginning to the data of the file)
+DATA_BLOCK_SIZE      (U64 (8/16) bytes) (size of the uncompressed file's data)
+```
+
+### File data
+
+The data at the segment could be placed in different ways based on data's format, its nature, etc. It also could be stored in compressed way.
