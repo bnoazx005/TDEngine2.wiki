@@ -41,10 +41,13 @@ FILE_ENTRY_N
 ### File entry
 
 ```
-FILENAME_LENGTH      (U64 (8/16) bytes) (length of a CHARs array that represents a filename)
-FILENAME_DATA        (CHAR[FILENAME_LENGTH] bytes) (filename string)
-DATA_BLOCK_OFFSET    (U64 (8/16) bytes) (offset from file's beginning to the data of the file)
-DATA_BLOCK_SIZE      (U64 (8/16) bytes) (size of the uncompressed file's data)
+FILENAME_LENGTH       (U64 (8/16) bytes) (length of a CHARs array that represents a filename)
+FILENAME_DATA         (CHAR[FILENAME_LENGTH] bytes) (filename string)
+DATA_BLOCK_OFFSET     (U64 (8/16) bytes) (offset from file's beginning to the data of the file)
+DATA_BLOCK_SIZE       (U64 (8/16) bytes) (size of the uncompressed file's data / if the data is compressed the field contains original size)
+COMPRESSED_BLOCK_SIZE (U64 (8/16) bytes) (size of the compressed file's data / equals to 0 if the file is not compressed)
+IS_COMPRESSED_FLAG    (U64 (8/16) bytes) (equals to 0x1 if the file's data is compressed)
+
 ```
 
 ### File data
