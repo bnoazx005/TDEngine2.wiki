@@ -1,9 +1,10 @@
 # Binary mesh files formal specification
 
 Revision: 
-* 0.1   - TDEngine2 0.4 [2019-12-14]
-* 0.2   - TDEngine2 0.5 [2021-06-21]
+* 0.3.0 - TDEngine2 0.6 [2022-04-03]
 * 0.2.1 - TDEngine2 0.5 [2021-07-06]
+* 0.2   - TDEngine2 0.5 [2021-06-21]
+* 0.1   - TDEngine2 0.4 [2019-12-14]
 
 The following specification covers main points of internal binary mesh format. All the exporters and importers should stick to this document to prevent invalid behaviour of your applications.
 
@@ -15,15 +16,16 @@ All the data that's stored within file should stay in little-endian byte order.
 
 A valid binary mesh file that could be correctly recognized by the engine should have the structure like below. ~~DEPRECATED (from 0.4). For now (version 0.4 of the engine) we assume to support only static meshes, so the structure doesn't contain information about skeletons, animations and etc.~~
 
-Starting from version 0.5.x the binary format also supports skinned meshes too. The following functionality is presented in **tde2MeshConverter.py** utility. But the whole process of getting correctly working model is built in a few parts which are generating skeleton's resource file (*.skeleton file), generating mesh data (*.mesh file) and extracting animation tracks from the original DCC files. 
+Starting from version 0.5.x the binary format also supports skinned meshes too. The following functionality is presented in ~~**tde2MeshConverter.py**~~ **tde2_mesh_converter** utility. But the whole process of getting correctly working model is built in a few parts which are generating skeleton's resource file (*.skeleton file), generating mesh data (*.mesh file) and extracting animation tracks from the original DCC files. 
 
 Skeletons can have up to 256 joints and each vertex can be impacted by 4 joints (weights are stored for only 3 of them the latter is just 1.0 - w_1 - w_2 - w_3.
+
+TDEngine2's 0.6 version introduces a new variant of the format. For optimized storage the continuous block of memory is used to store all geometry data. Also the file doesn't contain iformation about scene anymore. Hierarchy's information is stored directly within sub-meshes blocks.
 
 ```
 HEADER
 
-GEOMETRY_SEGMENT
-  MESH_DATA_ENTRY_1
+MESH_DATA_ENTRY_1
     VERTICES
     NORMALS
     TANGENTS
@@ -34,14 +36,10 @@ GEOMETRY_SEGMENT
     JOINT_INDICES
     COLOR
     FACES
-    MATERIALS
   ...
-  MESH_DATA_ENTRY_M
+MESH_DATA_ENTRY_M
+  
 
-SCENE_DESC
-  OBJECT_INFO_ENTRY_1
-  ...
-  OBJECT_INFO_ENTRY_N
 ```
 
 Next sections of the document describes each section in details.
@@ -53,38 +51,9 @@ Next sections of the document describes each section in details.
 HEADER:
     'MESH' (4 bytes) - tag which is format's specific (ASCII string without null-terminating character)
     Version (4 bytes) - specifies revision of the format
-    Scene desc Offset (4 bytes) - offset from the beggining of the file to SCENE_DESC section
+    MeshesCount (2 bytes) - An amount of meshes to read
     Padding (4 bytes)
     
-```
-
-### Scene's description
-
-```
-SCENE_DESC:
-    ID = 0x12 (2 bytes) - tag-identifier
-    Objects count (2 bytes) - amount of objects that the scene contains within
-    OBJECTS_INFO_ENTRY_1 .. OBJECTS_INFO_ENTRY_N
-
-```
-
-```
-OBJECT_INFO_ENTRY
-    ID = 0xF0CD (2 bytes) - tag-identifier
-    Name (64 bytes) - null-terminating string (max length is 63 ASCII points)
-    ObjectID (2 bytes) - unique integer handle, used for objects grouping
-    ParentID (2 bytes) - identifier of a parent object, -1 if the object has no parent
-    MeshID (2 bytes) - identifier of a mesh which is associated with the object's node, -1 if it's unused
-    Padding (56 bytes) - in this revision it's not used, but reserved for additional data
-```
-
-### Geometry's chunk description
-
-```
-GEOMETRY_SEGMENT:
-    ID = 0x2F (2 bytes) - tag-identifier
-    MeshesCount (2 bytes) - An amount of meshes to read
-    MESH_DATA_ENTRY array - meshes data of unspecified size
 ```
 
 ### Mesh entry's description
@@ -92,10 +61,10 @@ GEOMETRY_SEGMENT:
 ```
 MESH_DATA_ENTRY_1
     ID = 0x4D48 (2 bytes) - tag-identifier
-    Object ID (2 bytes) - unique identifier of the mesh entry
+    Name (64 bytes) - null-terminating string (max length is 63 ASCII points)
     Vertex Count (4 bytes) - an amount of vertices
     Faces Count (4 bytes) - an amount of polygons (triangles only)
-    Padding (4 bytes) - unused padding
+    ParentID (2 bytes) - identifier of a parent object, -1 if the object has no parent
     VERTICES
     [NORMALS]
     [TANGENTS]
