@@ -51,7 +51,7 @@ Next sections of the document describes each section in details.
 HEADER:
     'MESH' (4 bytes) - tag which is format's specific (ASCII string without null-terminating character)
     Version (4 bytes) - specifies revision of the format
-    MeshesCount (2 bytes) - An amount of meshes to read
+    MeshesCount (4 bytes) - An amount of meshes to read
     Padding (4 bytes)
     
 ```
