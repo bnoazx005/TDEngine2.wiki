@@ -22,6 +22,8 @@ Skeletons can have up to 256 joints and each vertex can be impacted by 4 joints 
 
 TDEngine2's 0.6 version introduces a new variant of the format. For optimized storage the continuous block of memory is used to store all geometry data. Also the file doesn't contain iformation about scene anymore. Hierarchy's information is stored directly within sub-meshes blocks.
 
+The format also supports level of details (LOD) for stored meshes. All LODs are stored at the end of a binary file. Therefore they cannot be displayed when the whole mesh is being rendered. All meshes that're related with LOD instances should contain **_LOD** suffix at their identifiers.
+
 ```
 HEADER
 
