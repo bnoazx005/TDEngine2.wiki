@@ -12,7 +12,7 @@ The following specification covers main points of internal binary mesh format. A
 
 ## Preface
 
-All the data that's stored within file should stay in little-endian byte order.
+All the data that's stored within file should stay in little-endian byte order. The default winding order for faces is clock-wise one (CW).
 
 A valid binary mesh file that could be correctly recognized by the engine should have the structure like below. ~~DEPRECATED (from 0.4). For now (version 0.4 of the engine) we assume to support only static meshes, so the structure doesn't contain information about skeletons, animations and etc.~~
 
