@@ -13,7 +13,8 @@ Total process of building consists of the following steps:
 3. Code generation stage.
 4. TDEngine2's toolset building.
 
-For the first time you can do all steps manually or use prepared scripts from /build directory which simplify the process. The followings are
+For the first time you can use prepared scripts from /build directory which simplify the process. But all of the stages can be done manually and explained below (just in a few paragraphs after this). The followings are
+
 ```console
 prepare_build_generic_unix.sh 
 prepare_build_generic_win.bat
