@@ -25,6 +25,14 @@ In both cases arguments should be provided for the scripts. The only thing that 
 * GENERATOR_TYPE = any allowed value from https://cmake.org/cmake/help/latest/manual/cmake-generators.7.html#manual:cmake-generators(7)
 * BUILD_TYPE = Debug | Release
 
+There are also two additional aliases for those who uses Visual Studio 2017/2022. Basically they just predefine GENERATOR_TYPE argument and user should specify only BUILD_TYPE as in case of prepare_build_generic_unix.sh.
+```console
+prepare_build_vs2017_win64.bat
+prepare_build_vs2022_win64.bat
+```
+
+After successfull execution of the scripts two new directories should be appeared in root directory which are bin/BUILD_TYPE/ and out/. The first one contains all binaries which includes libraries and toolset's utilities and the second one is temporary directory for different intermediate files. The next step is a resources' compilation (for the moment of writing this article the only resource types that should be prebuilt are meshes both static and animated.
+
 ## Preparing resources
 
 ## Testing
