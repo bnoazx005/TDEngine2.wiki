@@ -56,7 +56,7 @@ But it's too complicated, low-level-ish and error prone way. Soon you will find 
 ```console
 tde2_mesh_converter --resources_manifest PATH_TO_YOUR_BUILD_MANIFEST
 ```
-That's it! If everything goes alright you find a bunch of new files in Resources/ directory.
+That's it! If everything went alright you'll find a bunch of new files in Resources/ directory.
 
 TODO How to organize resources directories for the projects
 
