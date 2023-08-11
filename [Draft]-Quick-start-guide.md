@@ -35,6 +35,12 @@ After successfull execution of the scripts two new directories should be appeare
 
 ## Preparing resources
 
+TODO Explain resources manifests (runtime / build)
+
+TODO How to use tde2_mesh_converter (single / batched modes)
+
+TODO How to organize resources directories for the projects
+
 ## Testing
 
 ## Known issues and their fixes
