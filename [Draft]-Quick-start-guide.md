@@ -35,9 +35,28 @@ After successfull execution of the scripts two new directories should be appeare
 
 ## Preparing resources
 
-TODO Explain resources manifests (runtime / build)
+The engine supports many formats for resources and some of them as meshes should be prepared before can be read in runtime. In future most of them will be compiled offline to speed up their loading. All the information that's been extracted from parsing raw formats are placed in manifests files. There are two types of them which are **build settings manifest** and **runtime meta manifest**.
 
-TODO How to use tde2_mesh_converter (single / batched modes)
+### Resources manifests
+
+A build settings manifest is a database file that contains all settings for specific resources that should be used during compilation process. Some of this properties can be also migrated into runtime manifest.
+
+A runtime meta manifest is a resources database that's used only in runtime and is generated from build settings using **TDE2ResourcesEd** utility. For instance in case of textures it stores information about their filtering type, mip-maps, etc. 
+
+Both of them should be placed in resources' root directory. In case of **SandboxGame** it's SandboxGame/Resources/ path. Although it's better to use manifests the engine also supports low-level configuration of resources. You can for example compile all your mesh files via tde2_mesh_converter separately. But the utility provides an option that allows bucket processing.
+
+### Converters
+
+Now the only converter that's part of the toolset is **tde2_mesh_converter**. It's used to convert raw mesh files (from Blender, 3Ds Max/Maya) into internal engine's format which is *.mesh. Full its specification of the format is described [here](https://github.com/bnoazx005/TDEngine2/wiki/%5BDraft%5D-Binary-mesh-files-format-specification). To prepare some file just type the following command in console/terminal:
+```console
+TODO
+```
+
+But it's too complicated, low-level-ish and error prone way. Soon you will find out that's not comfort to type in same lines for tons of file. Therefore **tde2_mesh_converter** have another mode which supports batched processing. And this is the place where manifests come handy. To build all the resources you just need to write the single line:
+```console
+tde2_mesh_converter --resources_manifest PATH_TO_YOUR_BUILD_MANIFEST
+```
+That's it! If everything goes alright you find a bunch of new files in Resources/ directory.
 
 TODO How to organize resources directories for the projects
 
