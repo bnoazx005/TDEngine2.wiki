@@ -5,6 +5,15 @@ Revision:
 
 This article briefly introduce you into the features of TDEngine2's SDK. It'll be mostly helpful for users who suffer from issues during build process or have critical crashes of any utility from the toolset.
 
+## Prerequisites
+
+Here is the list of required tools that's involved into building process:
+
+1. Python 3.x (some scripts / git hooks / etc)
+2. CMake 3.8 and higher
+3. MSVC (win) (15.x or higher) or g++ (UNIX) (9 version or higher) compilers
+4. installed FMOD dev kit
+
 ## Building
 
 Total process of building consists of the following steps:
@@ -59,6 +68,11 @@ tde2_mesh_converter --resources_manifest PATH_TO_YOUR_BUILD_MANIFEST
 That's it! If everything went alright you'll find a bunch of new files in Resources/ directory.
 
 TODO How to organize resources directories for the projects
+
+## Project configuration
+
+TODO Add information about CGameUserSettings
+TODO Expain the concept of project settings and how they should be prepared
 
 ## Testing
 
